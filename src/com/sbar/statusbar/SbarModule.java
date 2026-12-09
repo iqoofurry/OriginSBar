@@ -79,6 +79,12 @@ public class SbarModule implements IXposedHookLoadPackage {
     private static final String ISLAND_TOUCH_REGION =
             "com.vivo.island.IslandTouchableRegionManager";
 
+    /* System UI classes used both by the hooks and by target detection. */
+    private static final String STATUS_BAR_INSETS_PROVIDER =
+            "com.android.systemui.statusbar.layout.StatusBarContentInsetsProviderImpl";
+    private static final String STATUS_BAR_VIEW_CLASS =
+            "com.android.systemui.statusbar.phone.PhoneStatusBarView";
+
     private static volatile boolean sIslandHooked = false;
     private static volatile Class<?> sIslandStateClass;
     private static volatile Class<?> sIslandTouchRegionClass;
@@ -224,7 +230,20 @@ public class SbarModule implements IXposedHookLoadPackage {
 
     @Override
     public void handleLoadPackage(XC_LoadPackage.LoadPackageParam lpparam) throws Throwable {
-        if (PLUGIN.equals(lpparam.packageName)) {
+        ClassLoader classLoader = lpparam.classLoader;
+
+        /*
+         * The targets are chosen by what the loaded process contains, not by a
+         * fixed package name: OriginOS builds name System UI and the island
+         * plugin differently, so the module finds them itself. The manifest
+         * declares the default scope (xposedscope), so LSPosed pre-selects the
+         * right packages when the module is enabled; if the user picks extra
+         * apps in scope, nothing happens there because no matching classes
+         * exist.
+         */
+        if (isIslandProcess(lpparam)) {
+            XposedBridge.log(TAG + ": island process detected: "
+                    + lpparam.processName + " (" + lpparam.packageName + ")");
             try {
                 XposedBridge.hookAllMethods(Application.class, "onCreate", new XC_MethodHook() {
                     @Override
@@ -237,12 +256,16 @@ public class SbarModule implements IXposedHookLoadPackage {
             } catch (Throwable t) {
                 XposedBridge.log(TAG + ": island app hook failed: " + t);
             }
-            hookIsland(lpparam.classLoader);
+            hookIsland(classLoader);
             return;
         }
-        if (!SYSTEMUI.equals(lpparam.packageName)) {
+
+        if (!hasClass(classLoader, STATUS_BAR_INSETS_PROVIDER)
+                && !hasClass(classLoader, STATUS_BAR_VIEW_CLASS)) {
             return;
         }
+        XposedBridge.log(TAG + ": System UI detected: "
+                + lpparam.processName + " (" + lpparam.packageName + ")");
 
         try {
             XposedBridge.hookAllMethods(Application.class, "onCreate", new XC_MethodHook() {
@@ -255,6 +278,26 @@ public class SbarModule implements IXposedHookLoadPackage {
             });
         } catch (Throwable t) {
             XposedBridge.log(TAG + ": failed to hook Application.onCreate: " + t);
+        }
+    }
+
+    /**
+     * The island code lives in the System UI plugin. Its classes are the
+     * detection marker, so a renamed package is still found; the hooks only
+     * activate when the island controller is actually created, which keeps the
+     * plugin's other processes untouched.
+     */
+    private static boolean isIslandProcess(XC_LoadPackage.LoadPackageParam lpparam) {
+        return hasClass(lpparam.classLoader, ISLAND_STATE);
+    }
+
+    /** True if the class is present in the process that was just loaded. */
+    private static boolean hasClass(ClassLoader loader, String name) {
+        try {
+            Class.forName(name, false, loader);
+            return true;
+        } catch (Throwable ignored) {
+            return false;
         }
     }
 
@@ -454,8 +497,7 @@ public class SbarModule implements IXposedHookLoadPackage {
     private static void hookInsets(ClassLoader classLoader) {
         try {
             Class<?> provider = XposedHelpers.findClass(
-                    "com.android.systemui.statusbar.layout.StatusBarContentInsetsProviderImpl",
-                    classLoader);
+                    STATUS_BAR_INSETS_PROVIDER, classLoader);
 
             Set<XC_MethodHook.Unhook> hooked = XposedBridge.hookAllMethods(
                     provider, "getAndSetCalculatedAreaForRotation", new XC_MethodHook() {
@@ -612,7 +654,7 @@ public class SbarModule implements IXposedHookLoadPackage {
     private static void hookStatusBarView(ClassLoader classLoader) {
         try {
             Class<?> clazz = XposedHelpers.findClass(
-                    "com.android.systemui.statusbar.phone.PhoneStatusBarView",
+                    STATUS_BAR_VIEW_CLASS,
                     classLoader);
             XposedBridge.hookAllConstructors(clazz, new XC_MethodHook() {
                 @Override
