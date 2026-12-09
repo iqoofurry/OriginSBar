@@ -10,8 +10,8 @@ import android.view.View;
 import android.widget.FrameLayout;
 
 /**
- * Compact Material 3 switch: a 52 x 32 dp track with a 24 dp thumb.
- * Built by hand so it matches the rest of the settings screen exactly.
+ * Compact switch: a 52 x 32 dp track with a 24 dp thumb. Built by hand so it
+ * matches the rest of the settings screen exactly.
  */
 final class M3Switch extends FrameLayout {
 

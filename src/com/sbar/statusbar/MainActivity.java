@@ -37,8 +37,8 @@ import android.widget.TextView;
 import java.util.Locale;
 
 /**
- * OriginSBar settings screen, Material 3 style: tonal surfaces, custom
- * sliders, haptic ticks and smooth state transitions.
+ * OriginSBar settings screen: tonal surfaces, custom sliders, haptic ticks
+ * and smooth state transitions.
  */
 public class MainActivity extends Activity {
 

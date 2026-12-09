@@ -13,7 +13,7 @@ import android.view.HapticFeedbackConstants;
 import android.view.View;
 import android.view.animation.PathInterpolator;
 
-/** Material 3 palette, drawables, motion and haptics helpers. */
+/** Palette, drawables, motion and haptics helpers for the settings screen. */
 final class M3 {
 
     static final PathInterpolator FAST_OUT_SLOW_IN =

@@ -9,8 +9,8 @@ import android.view.View;
 import android.view.animation.AnimationUtils;
 
 /**
- * Minimal Material 3 style slider: rounded track, active track, thumb that
- * gently grows while pressed, haptic ticks on each step.
+ * Slider with a rounded track, an active track and a thumb that gently grows
+ * while pressed, plus haptic ticks on each step.
  */
 public class M3Slider extends View {
 
