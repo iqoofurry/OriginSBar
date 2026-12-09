@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<vector xmlns:android="http://schemas.android.com/apk/res/android"
+    android:width="108dp"
+    android:height="108dp"
+    android:viewportWidth="108"
+    android:viewportHeight="108">
+
+    <!-- Status bar capsule -->
+    <path
+        android:fillColor="#4F378B"
+        android:pathData="M33,41 L75,41 A13,13 0 0 1 88,54 A13,13 0 0 1 75,67 L33,67 A13,13 0 0 1 20,54 A13,13 0 0 1 33,41 Z" />
+
+    <!-- Clock dot -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M29,54 A4,4 0 1 0 37,54 A4,4 0 1 0 29,54 Z" />
+
+    <!-- Signal bars -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M45.6,53 L46.9,53 A1.6,1.6 0 0 1 48.5,54.6 L48.5,60.4 A1.6,1.6 0 0 1 46.9,62 L45.6,62 A1.6,1.6 0 0 1 44,60.4 L44,54.6 A1.6,1.6 0 0 1 45.6,53 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M51.6,49.5 L52.9,49.5 A1.6,1.6 0 0 1 54.5,51.1 L54.5,60.4 A1.6,1.6 0 0 1 52.9,62 L51.6,62 A1.6,1.6 0 0 1 50,60.4 L50,51.1 A1.6,1.6 0 0 1 51.6,49.5 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M57.6,46 L58.9,46 A1.6,1.6 0 0 1 60.5,47.6 L60.5,60.4 A1.6,1.6 0 0 1 58.9,62 L57.6,62 A1.6,1.6 0 0 1 56,60.4 L56,47.6 A1.6,1.6 0 0 1 57.6,46 Z" />
+
+    <!-- Battery -->
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M67,49 L75,49 A3,3 0 0 1 78,52 L78,58 A3,3 0 0 1 75,61 L67,61 A3,3 0 0 1 64,58 L64,52 A3,3 0 0 1 67,49 Z" />
+    <path
+        android:fillColor="#FFFFFF"
+        android:pathData="M78.5,52.5 L79.5,52.5 A1,1 0 0 1 80.5,53.5 L80.5,56.5 A1,1 0 0 1 79.5,57.5 L78.5,57.5 Z" />
+</vector>

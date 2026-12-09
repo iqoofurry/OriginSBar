@@ -1,0 +1,7 @@
+build/
+*.idsig
+*.apk
+!/OriginSBar.apk
+*.keystore
+sb_timer*.png
+OriginSBar-icon.png
